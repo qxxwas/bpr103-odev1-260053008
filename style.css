@@ -1,0 +1,271 @@
+/* 1. Degiskenler */
+:root {
+    --ana-renk: #155b75;
+    --koyu-mavi: #0e4358;
+    --acik-mavi: #dfedf1;
+    --metin: #173540;
+    --arka-plan: #faf6ed;
+    --kart-arka-plan: #ffffff;
+    --kenarlik: #cbdde2;
+    --golge: 0 0.75rem 2rem rgba(14, 67, 88, 0.08);
+    --bosluk: 1rem;
+    --yuvarlaklik: 1rem;
+    --icerik-genisligi: 70rem;
+}
+
+/* 2. Temel ayarlar */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--arka-plan);
+    color: var(--metin);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* 3. Genel ogeler */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--icerik-genisligi);
+    margin: 0 auto;
+    padding: 2rem var(--bosluk) 3rem;
+}
+
+h1, h2, h3 {
+    margin: 0 0 0.75rem;
+    color: var(--koyu-mavi);
+    line-height: 1.15;
+}
+
+h1, h2 {
+    font-family: Georgia, serif;
+}
+
+h1 {
+    font-size: 2.75rem;
+}
+
+h2 {
+    font-size: 1.75rem;
+}
+
+h3 {
+    font-size: 1.125rem;
+}
+
+p {
+    margin: 0 0 var(--bosluk);
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+a {
+    color: var(--ana-renk);
+}
+
+a:hover {
+    color: var(--koyu-mavi);
+}
+
+a:focus-visible {
+    outline: 0.125rem solid var(--ana-renk);
+    outline-offset: 0.2rem;
+}
+
+/* 4. Bolumler ve bilesenler */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem var(--bosluk);
+    border-bottom: 1px solid var(--kenarlik);
+    background-color: var(--kart-arka-plan);
+}
+
+.kafe-adi {
+    align-self: flex-start;
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: 0.45rem 0.55rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav a:hover, nav a.aktif {
+    background-color: var(--acik-mavi);
+    color: var(--koyu-mavi);
+}
+
+footer {
+    padding: 1.5rem var(--bosluk);
+    border-top: 1px solid var(--kenarlik);
+    background-color: var(--kart-arka-plan);
+    text-align: center;
+    font-size: 0.875rem;
+}
+
+.karsilama {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 19rem;
+    margin-bottom: 2rem;
+    padding: 2rem var(--bosluk);
+    border: 1px solid var(--kenarlik);
+    border-radius: var(--yuvarlaklik);
+    background: linear-gradient(145deg, var(--acik-mavi), var(--kart-arka-plan));
+    text-align: center;
+}
+
+.karsilama p {
+    font-size: 1.125rem;
+}
+
+.karsilama-baglantilari {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.dugme {
+    padding: 0.65rem var(--bosluk);
+    border: 1px solid var(--ana-renk);
+    border-radius: 0.5rem;
+    background-color: var(--ana-renk);
+    color: var(--kart-arka-plan);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.dugme:hover {
+    background-color: var(--koyu-mavi);
+    color: var(--kart-arka-plan);
+}
+
+.dugme-ikincil {
+    background-color: var(--kart-arka-plan);
+    color: var(--ana-renk);
+}
+
+.dugme-ikincil:hover {
+    background-color: var(--acik-mavi);
+    color: var(--koyu-mavi);
+}
+
+.kartlar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bosluk);
+}
+
+.kart {
+    padding: 1.25rem;
+    border: 1px solid var(--kenarlik);
+    border-radius: var(--yuvarlaklik);
+    background-color: var(--kart-arka-plan);
+}
+
+.kartlar .kart {
+    flex: 1 1 100%;
+}
+
+.kartlar .kart:hover {
+    border-color: var(--ana-renk);
+    box-shadow: var(--golge);
+}
+
+.kart-simgesi {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    font-size: 1.75rem;
+}
+
+.hakkimizda-duzeni,
+.hakkimizda-icerigi {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.hakkimizda-duzeni ul,
+.hakkimizda-duzeni ol {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+/* 5. Medya sorgulari */
+@media (min-width: 768px) {
+    header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .kafe-adi {
+        align-self: auto;
+    }
+
+    nav a {
+        padding: 0.5rem 0.75rem;
+        font-size: 1rem;
+    }
+
+    .karsilama {
+        min-height: 24rem;
+    }
+
+    .karsilama h1 {
+        font-size: 3.75rem;
+    }
+
+    .kartlar .kart {
+        flex-basis: 12rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    header {
+        padding-inline: max(var(--bosluk), calc((100% - var(--icerik-genisligi)) / 2 + var(--bosluk)));
+    }
+
+    .karsilama {
+        min-height: 27rem;
+    }
+
+    .hakkimizda-duzeni {
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
+        gap: 2rem;
+    }
+}

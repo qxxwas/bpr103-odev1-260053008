@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hakkımızda | Sahil Kafesi</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <a href="index.html">Sahil Kafesi</a>
+        <a href="index.html" class="kafe-adi">Sahil Kafesi</a>
         <nav aria-label="Ana gezinme">
             <ul>
                 <li><a href="index.html">Ana Sayfa</a></li>
@@ -21,60 +22,66 @@
     <main>
         <h1>Hakkımızda</h1>
 
-        <article>
-            <h2>Hikâyemiz</h2>
-            <p>Sahil Kafesi fikri, Alanya sahilinde sabah yürüyüşü yapan iki arkadaşın sohbetinden doğdu. Yürüyüşün sonunda <strong>taze öğütülmüş bir kahve</strong> içebilecekleri küçük bir yer hayal ettiler.</p>
-            <p>İlk tarifler evde denendi, arkadaşların yorumlarıyla menü şekillendi. Kafeyi planlarken aklımızda hep aynı şey vardı: <em>güne denize bakarak başlamak</em>.</p>
-        </article>
+        <div class="hakkimizda-duzeni">
+            <div class="hakkimizda-icerigi">
+                <article>
+                    <h2>Hikâyemiz</h2>
+                    <p>Sahil Kafesi fikri, Alanya sahilinde sabah yürüyüşü yapan iki arkadaşın sohbetinden doğdu. Yürüyüşün sonunda <strong>taze öğütülmüş bir kahve</strong> içebilecekleri küçük bir yer hayal ettiler.</p>
+                    <p>İlk tarifler evde denendi, arkadaşların yorumlarıyla menü şekillendi. Kafeyi planlarken aklımızda hep aynı şey vardı: <em>güne denize bakarak başlamak</em>.</p>
+                </article>
 
-        <section>
-            <h2>Bir fincan kahvenin yolculuğu</h2>
-            <ol>
-                <li>Olgun kahve meyveleri toplanır.</li>
-                <li>Çekirdekler meyveden ayrılır ve kurutulur.</li>
-                <li>Kurutulan çekirdekler kavrulur.</li>
-                <li>Kavrulmuş çekirdekler demleme yöntemine uygun incelikte öğütülür.</li>
-                <li>Öğütülen kahve sıcak suyla demlenir ve fincanda servis edilir.</li>
-            </ol>
-        </section>
+                <section>
+                    <h2>Bir fincan kahvenin yolculuğu</h2>
+                    <ol>
+                        <li>Olgun kahve meyveleri toplanır.</li>
+                        <li>Çekirdekler meyveden ayrılır ve kurutulur.</li>
+                        <li>Kurutulan çekirdekler kavrulur.</li>
+                        <li>Kavrulmuş çekirdekler demleme yöntemine uygun incelikte öğütülür.</li>
+                        <li>Öğütülen kahve sıcak suyla demlenir ve fincanda servis edilir.</li>
+                    </ol>
+                </section>
 
-        <section>
-            <h2>Değerlerimiz</h2>
-            <ul>
-                <li>Kahveyi sipariş üzerine taze hazırlamak</li>
-                <li>Mevsiminde yerel ürünleri tercih etmek</li>
-                <li>Menüdeki ürünlerin içeriğini açıkça belirtmek</li>
-                <li>Gıda israfını azaltmak için günlük üretim yapmak</li>
-            </ul>
-        </section>
+                <section>
+                    <h2>Değerlerimiz</h2>
+                    <ul>
+                        <li>Kahveyi sipariş üzerine taze hazırlamak</li>
+                        <li>Mevsiminde yerel ürünleri tercih etmek</li>
+                        <li>Menüdeki ürünlerin içeriğini açıkça belirtmek</li>
+                        <li>Gıda israfını azaltmak için günlük üretim yapmak</li>
+                    </ul>
+                </section>
 
-        <section>
-            <h2>Ekibimiz</h2>
+                <section>
+                    <h2>Ekibimiz</h2>
 
-            <article>
-                <h3>Deniz</h3>
-                <p>Kahveleri hazırlar ve yeni çekirdekleri dener.</p>
-            </article>
+                    <div class="kartlar">
+                        <article class="kart">
+                            <h3>Deniz</h3>
+                            <p>Kahveleri hazırlar ve yeni çekirdekleri dener.</p>
+                        </article>
 
-            <article>
-                <h3>Ece</h3>
-                <p>Mutfağı yönetir ve günlük tatlıları hazırlar.</p>
-            </article>
+                        <article class="kart">
+                            <h3>Ece</h3>
+                            <p>Mutfağı yönetir ve günlük tatlıları hazırlar.</p>
+                        </article>
 
-            <article>
-                <h3>Mert</h3>
-                <p>Konukları karşılar ve masa taleplerini takip eder.</p>
-            </article>
-        </section>
+                        <article class="kart">
+                            <h3>Mert</h3>
+                            <p>Konukları karşılar ve masa taleplerini takip eder.</p>
+                        </article>
+                    </div>
+                </section>
+            </div>
 
-        <aside>
-            <h2>Önemli tarihler</h2>
-            <ul>
-                <li><time datetime="2027-04-10">10 Nisan 2027</time> – Kafenin açılışı</li>
-                <li><time datetime="2027-04-24">24 Nisan 2027</time> – Filtre kahve tadımı</li>
-                <li><time datetime="2027-05-08">8 Mayıs 2027</time> – Evde kahve demleme atölyesi</li>
-            </ul>
-        </aside>
+            <aside class="kart">
+                <h2>Önemli tarihler</h2>
+                <ul>
+                    <li><time datetime="2027-04-10">10 Nisan 2027</time> – Kafenin açılışı</li>
+                    <li><time datetime="2027-04-24">24 Nisan 2027</time> – Filtre kahve tadımı</li>
+                    <li><time datetime="2027-05-08">8 Mayıs 2027</time> – Evde kahve demleme atölyesi</li>
+                </ul>
+            </aside>
+        </div>
     </main>
 
     <footer>
