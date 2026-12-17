@@ -3,12 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hakkımızda | Sahil Kafesi</title>
+    <title>Hakkımızda | LUNARA Beach Café</title>
     <link rel="stylesheet" href="style.css">
+    <script src="depolama.js" defer></script>
+    <script src="ortak.js" defer></script>
 </head>
 <body>
     <header>
-        <a href="index.html" class="kafe-adi">Sahil Kafesi</a>
+        <a href="index.html" class="kafe-adi">LUNARA Beach Café</a>
+        <div class="ust-araclar">
+            <a href="menu.html#sepet-bolumu" class="sepet-baglantisi" aria-label="Sepet">
+                <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+                <span id="sepet-sayaci">0</span>
+            </a>
+            <button type="button" class="arac-dugmesi tema-dugmesi" aria-label="Koyu temaya geç" aria-pressed="false">
+                <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+            </button>
+            <button type="button" class="arac-dugmesi menu-dugmesi" aria-label="Menüyü aç veya kapat" aria-expanded="false">
+                <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
         <nav aria-label="Ana gezinme">
             <ul>
                 <li><a href="index.html">Ana Sayfa</a></li>
@@ -20,34 +34,43 @@
     </header>
 
     <main>
-        <h1>Hakkımızda</h1>
+        <section class="sayfa-baslik-alani">
+            <span class="altin-rozet">Hikâyemiz &amp; Felsefemiz</span>
+            <h1>Hakkımızda</h1>
+            <p>Alanya sahilinde gün doğumunun dinginliğini nitelikli kahve kültürü ve Akdeniz misafirperverliği ile buluşturan LUNARA Beach Café’nin hikâyesi.</p>
+        </section>
 
         <div class="hakkimizda-duzeni">
             <div class="hakkimizda-icerigi">
-                <article>
-                    <h2>Hikâyemiz</h2>
-                    <p>Sahil Kafesi fikri, Alanya sahilinde sabah yürüyüşü yapan iki arkadaşın sohbetinden doğdu. Yürüyüşün sonunda <strong>taze öğütülmüş bir kahve</strong> içebilecekleri küçük bir yer hayal ettiler.</p>
-                    <p>İlk tarifler evde denendi, arkadaşların yorumlarıyla menü şekillendi. Kafeyi planlarken aklımızda hep aynı şey vardı: <em>güne denize bakarak başlamak</em>.</p>
+                <article class="kart">
+                    <h2>LUNARA’nın Hikâyesi</h2>
+                    <p>LUNARA Beach Café fikri, Alanya sahilinde sabah yürüyüşü yapan iki arkadaşın ortak hayalinden doğdu. Yürüyüşün ardından <strong>taze öğütülmüş nitelikli bir kahve</strong> ve günlük fırından çıkmış sıcak bir kruvasan eşliğinde denizi izleyebilecekleri sakin, özenli bir sahil mekânı tasarladılar.</p>
+                    <p>İlk tarifler mutfakta defalarca denendi; yerel üreticilerden gelen Alanya portakalı, taze baharatlar ve Akdeniz zeytinleriyle menü şekillendi. Bugün LUNARA Beach Café, <em>güne denize bakarak başlamak</em> ve gün batımını altın ışık altında uğurlamak isteyenlerin buluşma noktasıdır.</p>
                 </article>
 
-                <section>
-                    <h2>Bir fincan kahvenin yolculuğu</h2>
+                <div class="hakkimizda-gorsel-cift">
+                    <img src="gorseller/kahve-sanati.jpg" alt="LUNARA Beach Café özel V60 demleme kahve sunumu" loading="lazy">
+                    <img src="gorseller/gun-batimi.jpg" alt="Alanya Akdeniz sahilinde gün batımı" loading="lazy">
+                </div>
+
+                <section class="kart">
+                    <h2>Bir Fincan Kahvenin Yolculuğu</h2>
                     <ol>
-                        <li>Olgun kahve meyveleri toplanır.</li>
-                        <li>Çekirdekler meyveden ayrılır ve kurutulur.</li>
-                        <li>Kurutulan çekirdekler kavrulur.</li>
-                        <li>Kavrulmuş çekirdekler demleme yöntemine uygun incelikte öğütülür.</li>
-                        <li>Öğütülen kahve sıcak suyla demlenir ve fincanda servis edilir.</li>
+                        <li>Yüksek rakımlı çiftliklerden olgun kahve meyveleri özenle hasat edilir.</li>
+                        <li>Çekirdekler doğal yöntemlerle kurutulur ve nem dengesi kontrol edilir.</li>
+                        <li>Küçük partiler halinde profiline uygun sıcaklıkta kavrulur.</li>
+                        <li>Her sipariş anında demleme yöntemine uygun incelikte taze öğütülür.</li>
+                        <li>Arıtılmış su ve ideal sıcaklık dengesiyle demlenerek masanıza sunulur.</li>
                     </ol>
                 </section>
 
-                <section>
-                    <h2>Değerlerimiz</h2>
+                <section class="kart">
+                    <h2>Değerlerimiz ve Mekân Alanlarımız</h2>
                     <ul>
-                        <li>Kahveyi sipariş üzerine taze hazırlamak</li>
-                        <li>Mevsiminde yerel ürünleri tercih etmek</li>
-                        <li>Menüdeki ürünlerin içeriğini açıkça belirtmek</li>
-                        <li>Gıda israfını azaltmak için günlük üretim yapmak</li>
+                        <li><strong>Tazelik İlkesi:</strong> Kahveyi sipariş üzerine öğütmek, mutfağı günlük üretimle yönetmek.</li>
+                        <li><strong>Yerel Mevsimsellik:</strong> Alanya narenciyesi ve yerel Akdeniz ürünlerini önceliklendirmek.</li>
+                        <li><strong>Şeffaf İçerik:</strong> Menüdeki her ürünün içeriğini ve alerjen bilgisini açıkça paylaşmak.</li>
+                        <li><strong>Üç Farklı Deneyim Alanı:</strong> Sahil Terası, Pergola Bahçe ve Gün Batımı Locası ile her ana uygun oturma düzeni.</li>
                     </ul>
                 </section>
 
@@ -56,29 +79,39 @@
 
                     <div class="kartlar">
                         <article class="kart">
+                            <span class="kart-simgesi" aria-hidden="true">
+                                <svg class="ikon" viewBox="0 0 24 24"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/><path d="M8 2v2m4-2v2"/></svg>
+                            </span>
                             <h3>Deniz</h3>
-                            <p>Kahveleri hazırlar ve yeni çekirdekleri dener.</p>
+                            <p>Baş Barista — Kahve kavurma profillerini belirler ve yeni soğuk demleme reçetelerini hazırlar.</p>
                         </article>
 
                         <article class="kart">
+                            <span class="kart-simgesi" aria-hidden="true">
+                                <svg class="ikon" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L19 9.5l-4.6 1.9L12 16l-2.4-4.6L5 9.5l5.1-1.9L12 3z"/><path d="M5 19h14"/></svg>
+                            </span>
                             <h3>Ece</h3>
-                            <p>Mutfağı yönetir ve günlük tatlıları hazırlar.</p>
+                            <p>Pastane Şefi — Mutfağı yönetir, günlük kruvasanları ve imza tatlıları hazırlar.</p>
                         </article>
 
                         <article class="kart">
+                            <span class="kart-simgesi" aria-hidden="true">
+                                <svg class="ikon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </span>
                             <h3>Mert</h3>
-                            <p>Konukları karşılar ve masa taleplerini takip eder.</p>
+                            <p>Misafir İlişkileri — Konukları karşılar, özel masa ve etkinlik taleplerini koordine eder.</p>
                         </article>
                     </div>
                 </section>
             </div>
 
-            <aside class="kart">
-                <h2>Önemli tarihler</h2>
+            <aside class="kart yan-kutu">
+                <h2>Önemli Tarihler</h2>
                 <ul>
-                    <li><time datetime="2027-04-10">10 Nisan 2027</time> – Kafenin açılışı</li>
-                    <li><time datetime="2027-04-24">24 Nisan 2027</time> – Filtre kahve tadımı</li>
-                    <li><time datetime="2027-05-08">8 Mayıs 2027</time> – Evde kahve demleme atölyesi</li>
+                    <li><time datetime="2027-04-10">10 Nisan 2027</time> – LUNARA Beach Café Sezon Açılışı</li>
+                    <li><time datetime="2027-04-24">24 Nisan 2027</time> – Akdeniz Filtre Kahve Tadımı</li>
+                    <li><time datetime="2027-05-08">8 Mayıs 2027</time> – Evde V60 Demleme Atölyesi</li>
+                    <li><time datetime="2027-05-22">22 Mayıs 2027</time> – Gün Batımı Akustik Akşamı</li>
                 </ul>
             </aside>
         </div>

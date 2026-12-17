@@ -3,12 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ana Sayfa | Sahil Kafesi</title>
+    <title>Ana Sayfa | LUNARA Beach Café</title>
     <link rel="stylesheet" href="style.css">
+    <script src="depolama.js" defer></script>
+    <script src="ortak.js" defer></script>
 </head>
 <body>
     <header>
-        <a href="index.html" class="kafe-adi">Sahil Kafesi</a>
+        <a href="index.html" class="kafe-adi">LUNARA Beach Café</a>
+        <div class="ust-araclar">
+            <a href="menu.html#sepet-bolumu" class="sepet-baglantisi" aria-label="Sepet">
+                <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+                <span id="sepet-sayaci">0</span>
+            </a>
+            <button type="button" class="arac-dugmesi tema-dugmesi" aria-label="Koyu temaya geç" aria-pressed="false">
+                <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+            </button>
+            <button type="button" class="arac-dugmesi menu-dugmesi" aria-label="Menüyü aç veya kapat" aria-expanded="false">
+                <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
         <nav aria-label="Ana gezinme">
             <ul>
                 <li><a href="index.html" class="aktif" aria-current="page">Ana Sayfa</a></li>
@@ -21,34 +35,143 @@
 
     <main>
         <section class="karsilama">
-            <h1>Sahil Kafesi</h1>
-            <p>Alanya sahilinde bir kahve molası.</p>
-            <div class="karsilama-baglantilari">
-                <a href="menu.html" class="dugme">Menüyü incele</a>
-                <a href="iletisim.html" class="dugme dugme-ikincil">Masa ayırt</a>
+            <img src="gorseller/gun-batimi.jpg" alt="Alanya Akdeniz kıyısında altın saatler ve deniz manzarası" class="karsilama-arkaplan">
+            <div class="karsilama-icerik">
+                <span class="altin-rozet">Alanya · Akdeniz Kıyısı</span>
+                <h1>LUNARA Beach Café</h1>
+                <div class="altin-cizgi" aria-hidden="true"></div>
+                <p>Akdeniz’in altın ışığı, sipariş üzerine öğütülen nitelikli kahve ve deniz esintisi eşliğinde zamansız bir sahil molası.</p>
+                <div class="karsilama-baglantilari">
+                    <a href="menu.html" class="dugme dugme-hero-birincil">Menüyü İncele</a>
+                    <a href="iletisim.html" class="dugme dugme-hero-ikincil">Masa Ayırt</a>
+                </div>
             </div>
         </section>
 
-        <section>
-            <h2>Neden biz?</h2>
+        <section class="bolum">
+            <div class="bolum-ust">
+                <h2>Neden LUNARA?</h2>
+                <p class="bolum-alt-metin">Günün her saatine eşlik eden Akdeniz ritmi, taze üretim mutfak ve seçkin kahve barı.</p>
+            </div>
 
             <div class="kartlar">
                 <article class="kart">
-                    <span class="kart-simgesi" aria-hidden="true">🌊</span>
-                    <h3>Sahilde mola</h3>
-                    <p>Sahil yürüyüşünden sonra denize karşı oturup dinlenebilirsin.</p>
+                    <span class="kart-simgesi" aria-hidden="true">
+                        <svg class="ikon" viewBox="0 0 24 24"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M12 3a4 4 0 0 1 4 4H8a4 4 0 0 1 4-4z"/></svg>
+                    </span>
+                    <h3>Denize Sıfır Teras</h3>
+                    <p>Sabah serinliğinden gün batımına kadar Akdeniz’e karşı konumlanmış konforlu oturma alanlarında dinlenebilirsiniz.</p>
                 </article>
 
                 <article class="kart">
-                    <span class="kart-simgesi" aria-hidden="true">☕</span>
-                    <h3>Taze öğütülen kahve</h3>
-                    <p>Kahve çekirdeklerini sipariş geldiğinde öğütüyoruz.</p>
+                    <span class="kart-simgesi" aria-hidden="true">
+                        <svg class="ikon" viewBox="0 0 24 24"><path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"/><path d="M8 2v2m4-2v2"/></svg>
+                    </span>
+                    <h3>Siparişle Öğütülen Kahve</h3>
+                    <p>Seçkin çekirdekleri her fincan için taze öğütüyor, sıcak ve soğuk demlemeleri özenle hazırlıyoruz.</p>
                 </article>
 
                 <article class="kart">
-                    <span class="kart-simgesi" aria-hidden="true">🍰</span>
-                    <h3>Günlük tatlılar</h3>
-                    <p>Kahvenin yanına mutfağımızda o gün hazırladığımız tatlılardan seçebilirsin.</p>
+                    <span class="kart-simgesi" aria-hidden="true">
+                        <svg class="ikon" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L19 9.5l-4.6 1.9L12 16l-2.4-4.6L5 9.5l5.1-1.9L12 3z"/><path d="M5 19h14"/></svg>
+                    </span>
+                    <h3>Günlük Fırın &amp; Tatlılar</h3>
+                    <p>Taş fırından çıkan tereyağlı kruvasanlar ve günlük hazırlanan imza tatlılar kahvenize eşlik eder.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="bolum">
+            <div class="bolum-ust">
+                <h2>Sahil Atmosferimiz</h2>
+                <p class="bolum-alt-metin">Akdeniz kıyısının doğal ışığı, nitelikli kahve sunumları ve gün batımı esintisiyle LUNARA dünyası.</p>
+            </div>
+
+            <div class="galeri-izgara">
+                <figure class="kart galeri-kart">
+                    <img src="gorseller/sahil-teras.jpg" alt="Alanya Kleopatra sahili ve Akdeniz kıyısı" loading="lazy">
+                    <figcaption>
+                        <strong>Alanya Sahil Şeridi</strong>
+                        <span>Deniz esintisi eşliğinde kahvaltı</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="kart galeri-kart">
+                    <img src="gorseller/kahve-sanati.jpg" alt="V60 özel demleme kahve hazırlanışı" loading="lazy">
+                    <figcaption>
+                        <strong>Nitelikli Kahve Barı</strong>
+                        <span>Taze öğütülen özel harmanlar</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="kart galeri-kart">
+                    <img src="gorseller/gun-batimi.jpg" alt="Akdeniz üzerinde altın gün batımı" loading="lazy">
+                    <figcaption>
+                        <strong>Gün Batımı Locası</strong>
+                        <span>Altın saatlerde serinletici mocktailler</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="kart galeri-kart">
+                    <img src="gorseller/urun-altin-kakuleli-latte.jpg" alt="Latte art ile hazırlanmış özel kahve" loading="lazy">
+                    <figcaption>
+                        <strong>Artisan Sunumlar</strong>
+                        <span>Özenle hazırlanan imza içecekler</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="bolum">
+            <div class="bolum-ust">
+                <h2>Öne Çıkan Lezzetler</h2>
+                <p class="bolum-alt-metin">24 seçenek arasından konuklarımızın en sık tercih ettiği imza lezzetler.</p>
+            </div>
+
+            <div class="kartlar">
+                <article class="kart urun-karti">
+                    <div class="urun-gorsel-kapsayici">
+                        <img src="gorseller/urun-portakalli-cold-brew.jpg" alt="Alanya Portakallı Cold Brew" class="urun-gorsel" loading="lazy">
+                    </div>
+                    <div class="urun-icerik">
+                        <span class="kategori-etiketi">Soğuk Kahveler</span>
+                        <h3>Alanya Portakallı Cold Brew</h3>
+                        <p class="urun-aciklama">18 saat soğuk demleme kahve ve taze Alanya portakalı uyumu.</p>
+                        <div class="urun-alt">
+                            <span class="urun-fiyat">165 TL</span>
+                            <a href="menu.html" class="dugme dugme-kucuk">Menüde Gör</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="kart urun-karti">
+                    <div class="urun-gorsel-kapsayici">
+                        <img src="gorseller/urun-fransiz-tereyagli-kruvasan.jpg" alt="Fransız Tereyağlı Kruvasan" class="urun-gorsel" loading="lazy">
+                    </div>
+                    <div class="urun-icerik">
+                        <span class="kategori-etiketi">Kahvaltı &amp; Kruvasan</span>
+                        <h3>Fransız Tereyağlı Kruvasan</h3>
+                        <p class="urun-aciklama">Her sabah fırından sıcak çıkan kat kat el yapımı kruvasan.</p>
+                        <div class="urun-alt">
+                            <span class="urun-fiyat">135 TL</span>
+                            <a href="menu.html" class="dugme dugme-kucuk">Menüde Gör</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="kart urun-karti">
+                    <div class="urun-gorsel-kapsayici">
+                        <img src="gorseller/urun-orman-meyveli-san-sebastian.jpg" alt="Orman Meyveli San Sebastian Cheesecake" class="urun-gorsel" loading="lazy">
+                    </div>
+                    <div class="urun-icerik">
+                        <span class="kategori-etiketi">Tatlılar</span>
+                        <h3>Orman Meyveli San Sebastian</h3>
+                        <p class="urun-aciklama">İçi akışkan yanık cheesecake, taze orman meyvesi sosuyla.</p>
+                        <div class="urun-alt">
+                            <span class="urun-fiyat">230 TL</span>
+                            <a href="menu.html" class="dugme dugme-kucuk">Menüde Gör</a>
+                        </div>
+                    </div>
                 </article>
             </div>
         </section>

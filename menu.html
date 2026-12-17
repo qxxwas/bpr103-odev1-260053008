@@ -3,12 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menü | Sahil Kafesi</title>
+    <title>Menü | LUNARA Beach Café</title>
     <link rel="stylesheet" href="style.css">
+    <script src="depolama.js" defer></script>
+    <script src="ortak.js" defer></script>
+    <script src="menu.js" defer></script>
 </head>
 <body>
     <header>
-        <a href="index.html" class="kafe-adi">Sahil Kafesi</a>
+        <a href="index.html" class="kafe-adi">LUNARA Beach Café</a>
+        <div class="ust-araclar">
+            <a href="menu.html#sepet-bolumu" class="sepet-baglantisi" aria-label="Sepet">
+                <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+                <span id="sepet-sayaci">0</span>
+            </a>
+            <button type="button" class="arac-dugmesi tema-dugmesi" aria-label="Koyu temaya geç" aria-pressed="false">
+                <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></svg>
+            </button>
+            <button type="button" class="arac-dugmesi menu-dugmesi" aria-label="Menüyü aç veya kapat" aria-expanded="false">
+                <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
         <nav aria-label="Ana gezinme">
             <ul>
                 <li><a href="index.html">Ana Sayfa</a></li>
@@ -20,7 +35,52 @@
     </header>
 
     <main>
-        <h1>Menü</h1>
+        <section class="sayfa-baslik-alani">
+            <span class="altin-rozet">24 Seçkin Lezzet</span>
+            <h1>Menü</h1>
+            <p>Nitelikli kahvelerden taze kruvasanlara, günlük tatlılardan Akdeniz atıştırmalıklarına kadar tüm lezzetlerimizi kategoriye göre filtreleyebilir ve sepetinize ekleyebilirsiniz.</p>
+        </section>
+
+        <section class="menu-kontrolleri" aria-label="Menü filtreleme ve arama">
+            <div class="arama-kapsayici">
+                <label for="urun-arama">Ürün Ara</label>
+                <input
+                    type="search"
+                    id="urun-arama"
+                    class="arama-kutusu"
+                    placeholder="Örn: latte, kruvasan, tiramisu, avokado..."
+                >
+            </div>
+            <div id="kategori-filtreleri" class="filtre-listesi" role="group" aria-label="Kategori filtreleri"></div>
+        </section>
+
+        <p id="menu-sonuc-bilgisi" class="menu-sonuc-bilgisi" aria-live="polite"></p>
+
+        <div class="menu-duzeni">
+            <section aria-label="Ürün listesi">
+                <div id="menu-listesi" class="urun-izgara"></div>
+            </section>
+
+            <aside id="sepet-bolumu" class="kart sepet-paneli" aria-label="Sipariş sepeti">
+                <div class="sepet-baslik">
+                    <h2>Sepetiniz</h2>
+                    <button type="button" id="sepet-temizle" class="dugme dugme-ikincil dugme-kucuk">Temizle</button>
+                </div>
+
+                <div id="sepet-listesi" class="sepet-listesi"></div>
+
+                <div class="sepet-ozet">
+                    <div class="sepet-ozet-satir">
+                        <span>Toplam Ürün Adedi</span>
+                        <strong id="sepet-toplam-adet">0</strong>
+                    </div>
+                    <div class="sepet-ozet-satir">
+                        <span>Genel Toplam</span>
+                        <span id="sepet-toplam-fiyat" class="sepet-toplam-tutar">0 TL</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
     </main>
 
     <footer>
