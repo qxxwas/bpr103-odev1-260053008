@@ -5,9 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menü | LUNARA Beach Café</title>
     <link rel="stylesheet" href="style.css">
-    <script src="depolama.js" defer></script>
-    <script src="ortak.js" defer></script>
-    <script src="menu.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Inter:wght@400;600;700&display=swap">
+<script type="module" src="menu.js"></script>
 </head>
 <body>
     <header>
@@ -27,7 +26,7 @@
         <nav aria-label="Ana gezinme">
             <ul>
                 <li><a href="index.html">Ana Sayfa</a></li>
-                <li><a href="menu.html" class="aktif" aria-current="page">Menü</a></li>
+                <li><a href="menu.html" class="aktif" aria-current="page">Menü (<span class="nav-sayac">0</span>)</a></li>
                 <li><a href="hakkimizda.html">Hakkımızda</a></li>
                 <li><a href="iletisim.html">İletişim</a></li>
             </ul>
@@ -51,7 +50,7 @@
                     placeholder="Örn: latte, kruvasan, tiramisu, avokado..."
                 >
             </div>
-            <div id="kategori-filtreleri" class="filtre-listesi" role="group" aria-label="Kategori filtreleri"></div>
+            <button type="button" class="filtre-dugmesi vejetaryen-filtre" aria-pressed="false">Yalnızca vejetaryen</button><div id="kategori-filtreleri" class="filtre-listesi" role="group" aria-label="Kategori filtreleri"></div>
         </section>
 
         <p id="menu-sonuc-bilgisi" class="menu-sonuc-bilgisi" aria-live="polite"></p>
@@ -69,7 +68,7 @@
 
                 <div id="sepet-listesi" class="sepet-listesi"></div>
 
-                <div class="sepet-ozet">
+                <p class="sepet-uyari" aria-live="polite"></p><div class="sepet-ozet">
                     <div class="sepet-ozet-satir">
                         <span>Toplam Ürün Adedi</span>
                         <strong id="sepet-toplam-adet">0</strong>
@@ -84,7 +83,7 @@
     </main>
 
     <footer>
-        <p>BPR103 Ödev 1 | Ad Soyad | Öğrenci No</p>
-    </footer>
+        <p>BPR103 Ödev 1 | Sirac Kara | 260053008</p>
+    <p>Keykubat Sahil Yolu, Alanya · 08:00–23:00</p></footer>
 </body>
 </html>

@@ -1063,3 +1063,6 @@ footer {
         gap: 2rem;
     }
 }
+
+/* Ek bileşenler */
+body{font-family:Inter,Segoe UI,sans-serif} h1,h2,h3{font-family:Lora,Georgia,serif} .urun-karti{position:relative} .yeni-etiket{position:absolute;top:.5rem;left:.5rem;z-index:2;background:var(--dugme-arka-plan);color:var(--dugme-metin);padding:.3rem .6rem;border-radius:.4rem} .rozet-acik{color:var(--basari)} .rozet-kapali,.hatali,.sepet-uyari{color:var(--hata)} .tema-dugmesi{width:auto;padding:.4rem} .galeri-kart img{height:12rem;object-fit:cover} .galeri-kart:hover{box-shadow:var(--golge-hover)}

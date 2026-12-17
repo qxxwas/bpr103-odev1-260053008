@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ana Sayfa | LUNARA Beach Café</title>
     <link rel="stylesheet" href="style.css">
-    <script src="depolama.js" defer></script>
-    <script src="ortak.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Inter:wght@400;600;700&display=swap">
+<script type="module" src="anasayfa.js"></script>
 </head>
 <body>
     <header>
@@ -26,7 +26,7 @@
         <nav aria-label="Ana gezinme">
             <ul>
                 <li><a href="index.html" class="aktif" aria-current="page">Ana Sayfa</a></li>
-                <li><a href="menu.html">Menü</a></li>
+                <li><a href="menu.html">Menü (<span class="nav-sayac">0</span>)</a></li>
                 <li><a href="hakkimizda.html">Hakkımızda</a></li>
                 <li><a href="iletisim.html">İletişim</a></li>
             </ul>
@@ -38,7 +38,7 @@
             <img src="gorseller/gun-batimi.jpg" alt="Alanya Akdeniz kıyısında altın saatler ve deniz manzarası" class="karsilama-arkaplan">
             <div class="karsilama-icerik">
                 <span class="altin-rozet">Alanya · Akdeniz Kıyısı</span>
-                <h1>LUNARA Beach Café</h1>
+                <h1>LUNARA Beach Café</h1><span id="acik-rozet" class="altin-rozet"></span>
                 <div class="altin-cizgi" aria-hidden="true"></div>
                 <p>Akdeniz’in altın ışığı, sipariş üzerine öğütülen nitelikli kahve ve deniz esintisi eşliğinde zamansız bir sahil molası.</p>
                 <div class="karsilama-baglantilari">
@@ -128,57 +128,12 @@
                 <p class="bolum-alt-metin">24 seçenek arasından konuklarımızın en sık tercih ettiği imza lezzetler.</p>
             </div>
 
-            <div class="kartlar">
-                <article class="kart urun-karti">
-                    <div class="urun-gorsel-kapsayici">
-                        <img src="gorseller/urun-portakalli-cold-brew.jpg" alt="Alanya Portakallı Cold Brew" class="urun-gorsel" loading="lazy">
-                    </div>
-                    <div class="urun-icerik">
-                        <span class="kategori-etiketi">Soğuk Kahveler</span>
-                        <h3>Alanya Portakallı Cold Brew</h3>
-                        <p class="urun-aciklama">18 saat soğuk demleme kahve ve taze Alanya portakalı uyumu.</p>
-                        <div class="urun-alt">
-                            <span class="urun-fiyat">165 TL</span>
-                            <a href="menu.html" class="dugme dugme-kucuk">Menüde Gör</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="kart urun-karti">
-                    <div class="urun-gorsel-kapsayici">
-                        <img src="gorseller/urun-fransiz-tereyagli-kruvasan.jpg" alt="Fransız Tereyağlı Kruvasan" class="urun-gorsel" loading="lazy">
-                    </div>
-                    <div class="urun-icerik">
-                        <span class="kategori-etiketi">Kahvaltı &amp; Kruvasan</span>
-                        <h3>Fransız Tereyağlı Kruvasan</h3>
-                        <p class="urun-aciklama">Her sabah fırından sıcak çıkan kat kat el yapımı kruvasan.</p>
-                        <div class="urun-alt">
-                            <span class="urun-fiyat">135 TL</span>
-                            <a href="menu.html" class="dugme dugme-kucuk">Menüde Gör</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="kart urun-karti">
-                    <div class="urun-gorsel-kapsayici">
-                        <img src="gorseller/urun-orman-meyveli-san-sebastian.jpg" alt="Orman Meyveli San Sebastian Cheesecake" class="urun-gorsel" loading="lazy">
-                    </div>
-                    <div class="urun-icerik">
-                        <span class="kategori-etiketi">Tatlılar</span>
-                        <h3>Orman Meyveli San Sebastian</h3>
-                        <p class="urun-aciklama">İçi akışkan yanık cheesecake, taze orman meyvesi sosuyla.</p>
-                        <div class="urun-alt">
-                            <span class="urun-fiyat">230 TL</span>
-                            <a href="menu.html" class="dugme dugme-kucuk">Menüde Gör</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
+<div class="kartlar" id="yeni-urunler"></div>
         </section>
-    </main>
+<section class="bolum"><h2>Günün önerisi</h2><div id="gunun-onerisi" class="kartlar"></div><button class="dugme" id="baska-oner">Başka öner</button></section></main>
 
     <footer>
-        <p>BPR103 Ödev 1 | Ad Soyad | Öğrenci No</p>
-    </footer>
+        <p>BPR103 Ödev 1 | Sirac Kara | 260053008</p>
+    <p>Keykubat Sahil Yolu, Alanya · 08:00–23:00</p></footer>
 </body>
 </html>

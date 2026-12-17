@@ -1,6 +1,7 @@
 /* depolama.js - Tema ve sepet verilerini localStorage uzerinde yonetir */
 
-const Depolama = (() => {
+import { menu } from "./menuVerisi.js";
+export const Depolama = (() => {
     const ANAHTARLAR = {
         TEMA: "lunara_tema",
         SEPET: "lunara_sepet"
@@ -28,7 +29,7 @@ const Depolama = (() => {
             const hamVeri = localStorage.getItem(ANAHTARLAR.SEPET);
             if (!hamVeri) return [];
             const cozumlenen = JSON.parse(hamVeri);
-            return Array.isArray(cozumlenen) ? cozumlenen : [];
+            return Array.isArray(cozumlenen) ? cozumlenen.map(k => { const u = menu.find(u => u.id === k.id || u.ad === k.ad); return u ? {...k, id:u.id, ad:u.ad, fiyat:u.fiyat} : null; }).filter(Boolean) : [];
         } catch {
             return [];
         }
@@ -47,7 +48,7 @@ const Depolama = (() => {
         const mevcut = sepet.find((kalem) => kalem.id === urun.id || kalem.ad === urun.ad);
 
         if (mevcut) {
-            mevcut.adet = (Number(mevcut.adet) || 1) + 1;
+            mevcut.adet = Math.min(10, (Number(mevcut.adet) || 1) + 1);
         } else {
             sepet.push({
                 id: urun.id,
@@ -64,7 +65,7 @@ const Depolama = (() => {
 
     function sepetAdetGuncelle(id, yeniAdet) {
         let sepet = sepetiGetir();
-        const adetSayi = Number(yeniAdet);
+        const adetSayi = Math.min(10, Number(yeniAdet));
 
         if (adetSayi <= 0) {
             sepet = sepet.filter((kalem) => kalem.id !== id);

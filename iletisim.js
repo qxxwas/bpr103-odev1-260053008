@@ -1,3 +1,4 @@
+import "./ortak.js";
 /* iletisim.js - Masa rezervasyon formu dogrulama ve istemci tarafli onay mesaji */
 
 (() => {
@@ -11,7 +12,7 @@
 
     function hataGoster(alan, mesaj) {
         const hataEl = document.getElementById(`${alan.id}-hata`);
-        alan.classList.add("gecersiz");
+        alan.classList.add("gecersiz", "hatali");
         alan.setAttribute("aria-invalid", "true");
         if (hataEl) {
             hataEl.textContent = mesaj;
@@ -20,7 +21,7 @@
 
     function hataTemizle(alan) {
         const hataEl = document.getElementById(`${alan.id}-hata`);
-        alan.classList.remove("gecersiz");
+        alan.classList.remove("gecersiz", "hatali");
         alan.removeAttribute("aria-invalid");
         if (hataEl) {
             hataEl.textContent = "";
@@ -39,14 +40,15 @@
         const alanlar = [adSoyad, eposta, telefon, tarih, saat, kisiSayisi, alan];
         alanlar.forEach(hataTemizle);
 
+        const liste = document.querySelector("#form-hatalari"); liste.replaceChildren();
         let ilkHataliAlan = null;
         const isaretliHata = (el, mesaj) => {
-            hataGoster(el, mesaj);
+            hataGoster(el, mesaj); const li = document.createElement("li"); li.textContent = mesaj; liste.append(li);
             if (!ilkHataliAlan) ilkHataliAlan = el;
         };
 
-        if (adSoyad.value.trim().length < 3) {
-            isaretliHata(adSoyad, "Lütfen en az 3 karakterli ad ve soyad girin.");
+        if (adSoyad.value.trim().length < 5 || !/\s/.test(adSoyad.value.trim())) {
+            isaretliHata(adSoyad, "Lütfen en az 5 karakterli ad ve soyad girin.");
         }
 
         const epostaDeseni = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -80,6 +82,9 @@
             isaretliHata(alan, "Lütfen oturma alanı tercihinizi seçin.");
         }
 
+        hataTemizle(form.elements.onay); hataTemizle(form.elements.not);
+        if (!form.elements.onay.checked) isaretliHata(form.elements.onay,"Onay kutusunu işaretleyin.");
+        if (form.elements.not.value.length > 200) isaretliHata(form.elements.not,"Not en fazla 200 karakter olabilir.");
         if (ilkHataliAlan) {
             ilkHataliAlan.focus();
             return false;
@@ -88,6 +93,8 @@
         return true;
     }
 
+    function talepleriOku(){try{return JSON.parse(localStorage.getItem("lunara_talepler")) || [];}catch{return [];}}
+    function talepleriCiz(){const kutu=document.querySelector("#son-talepler");kutu.replaceChildren();for(const t of talepleriOku().slice(0,5)){const p=document.createElement("p");p.textContent=`${t.adSoyad} · ${t.tarih} · ${t.kisiSayisi} kişi ${t.not || ""} `;const b=document.createElement("button");b.className="dugme dugme-kucuk";b.textContent="İptal et";b.addEventListener("click",()=>{localStorage.setItem("lunara_talepler",JSON.stringify(talepleriOku().filter(x=>x.id!==t.id)));talepleriCiz();});p.append(b);kutu.append(p);}}
     function baslat() {
         const form = document.getElementById("rezervasyon-formu");
         const sonucKutusu = document.getElementById("rezervasyon-sonuc");
@@ -103,6 +110,9 @@
             el.addEventListener("change", () => hataTemizle(el));
         });
 
+        const notAlan = form.elements.not; const sayac = document.querySelector("#not-sayac");
+        notAlan.addEventListener("input", () => { sayac.textContent = `${notAlan.value.length} / 200`; sayac.classList.toggle("hatali",notAlan.value.length>200); });
+        talepleriCiz();
         form.addEventListener("submit", (olay) => {
             olay.preventDefault();
 
@@ -144,7 +154,8 @@
                 sonucKutusu.scrollIntoView({ behavior: "smooth", block: "nearest" });
             }
 
-            form.reset();
+            const talepler = talepleriOku(); talepler.unshift({id:Date.now(),adSoyad,eposta,tarih,kisiSayisi,not}); localStorage.setItem("lunara_talepler",JSON.stringify(talepler.slice(0,5))); talepleriCiz();
+            form.reset(); sayac.textContent="0 / 200";
             if (tarihAlani) {
                 tarihAlani.min = bugunIso();
             }
